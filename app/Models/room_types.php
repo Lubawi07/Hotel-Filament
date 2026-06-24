@@ -8,9 +8,8 @@ class room_types extends Model
 {
     protected $table = 'room_types';
 
-    protected $column = [
+    protected $fillable = [
         'type',
-        'room_price',
         'description',
         'capacity'
     ];

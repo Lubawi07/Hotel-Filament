@@ -9,6 +9,7 @@ use Filament\Resources\Pages\ListRecords;
 class ListBookings extends ListRecords
 {
     protected static string $resource = BookingsResource::class;
+    protected ?string $heading = 'Reservasi';
 
     protected function getHeaderActions(): array
     {

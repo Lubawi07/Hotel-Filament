@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('room_types', function (Blueprint $table) {
             $table->id();
             $table->string('type');
-            $table->decimal('room_price');
             $table->string('description');
             $table->integer('capacity');
             $table->timestamps();

@@ -11,14 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('payments', function (Blueprint $table) {
+        Schema::create('rooms', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('booking_id')->constrained('bookings');
-            $table->string('payment_method');
-            $table->dateTime('paid_at');
-            $table->decimal('amount_paid');
-            $table->string('payment_status');
-            $table->string('transaction_number');
+            $table->string('room_image');
+            $table->integer('room_number');
+            $table->bigInteger('room_price');
+            $table->foreignId('facility_id')->constrained('facilities');
+            $table->foreignId('room_type_id')->constrained('room_types');
+            $table->string('status');
             $table->timestamps();
         });
     }
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('payments');
+        Schema::dropIfExists('rooms');
     }
 };

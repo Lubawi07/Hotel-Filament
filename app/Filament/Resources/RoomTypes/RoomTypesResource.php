@@ -9,6 +9,7 @@ use App\Filament\Resources\RoomTypes\Schemas\RoomTypesForm;
 use App\Filament\Resources\RoomTypes\Tables\RoomTypesTable;
 use App\Models\room_types;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,11 +19,13 @@ class RoomTypesResource extends Resource
 {
     protected static ?string $model = room_types::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::FolderOpen;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::RectangleGroup;
 
     protected static ?string $recordTitleAttribute = 'room_types';
 
-    protected static ?string $navigationLabel = 'Tipe Ruangan';
+    protected static ?string $navigationLabel = 'Tipe Kamar';
+
+    protected static string | UnitEnum | null $navigationGroup = 'Pengaturan Hotel';
 
     public static function form(Schema $schema): Schema
     {

@@ -9,6 +9,7 @@ use Filament\Resources\Pages\ListRecords;
 class ListRooms extends ListRecords
 {
     protected static string $resource = RoomsResource::class;
+    protected ?string $heading = 'Kamar';
 
     protected function getHeaderActions(): array
     {

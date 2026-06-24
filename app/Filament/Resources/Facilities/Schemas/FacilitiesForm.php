@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Filament\Resources\Payments\Schemas;
+namespace App\Filament\Resources\Facilities\Schemas;
 
 use Filament\Schemas\Schema;
 
-class PaymentsForm
+class FacilitiesForm
 {
     public static function configure(Schema $schema): Schema
     {

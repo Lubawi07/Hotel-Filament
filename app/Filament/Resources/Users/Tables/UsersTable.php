@@ -17,6 +17,7 @@ class UsersTable
             ->columns([
                 TextColumn::make('id')
                     ->rowIndex()
+                    ->sortable()
                     ->label('ID'),
                 TextColumn::make('name')
                     ->searchable()

@@ -45,4 +45,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function booking(){
+        return $this->hasMany(Bookings::class);
+    }
+
 }

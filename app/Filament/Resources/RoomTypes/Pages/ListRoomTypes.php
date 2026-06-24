@@ -9,7 +9,7 @@ use Filament\Resources\Pages\ListRecords;
 class ListRoomTypes extends ListRecords
 {
     protected static string $resource = RoomTypesResource::class;
-    protected ?string $heading = 'Tipe Ruangan';
+    protected ?string $heading = 'Tipe Kamar';
 
     protected function getHeaderActions(): array
     {

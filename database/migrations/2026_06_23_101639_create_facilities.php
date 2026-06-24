@@ -11,12 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('rooms', function (Blueprint $table) {
+        Schema::create('facilities', function (Blueprint $table) {
             $table->id();
-            $table->string('room_image');
-            $table->integer('room_number');
-            $table->foreignId('room_type_id')->constrained('room_types');
-            $table->string('status');
+            $table->string('name');
+            $table->string('icon')->nullable();
+            $table->boolean('is_active')->default('1');
             $table->timestamps();
         });
     }
@@ -26,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('rooms');
+        Schema::dropIfExists('facilities');
     }
 };

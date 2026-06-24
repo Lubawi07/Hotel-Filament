@@ -2,6 +2,9 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class UserForm
@@ -10,7 +13,28 @@ class UserForm
     {
         return $schema
             ->components([
-                //
+                Section::make('User Info')
+                    ->schema([
+                        Grid::make(2)
+                            ->schema([
+                                TextInput::make('name')
+                                    ->required()
+                                    ->prefixIcon('heroicon-m-user')
+                                    ->label('Name'),
+                                TextInput::make('email')
+                                    ->required()
+                                    ->prefixIcon('heroicon-m-envelope')
+                                    ->readOnly()
+                                    ->label('Email'),
+                                TextInput::make('password')
+                                    ->password()
+                                    ->required()
+                                    ->revealable()
+                                    ->prefixIcon('heroicon-m-lock-closed')
+                                    ->label('Password')
+                            ])
+                    ])
+                    ->columnSpanFull()
             ]);
     }
 }

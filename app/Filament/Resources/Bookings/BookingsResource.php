@@ -9,6 +9,7 @@ use App\Filament\Resources\Bookings\Schemas\BookingsForm;
 use App\Filament\Resources\Bookings\Tables\BookingsTable;
 use App\Models\Bookings;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,11 @@ class BookingsResource extends Resource
 {
     protected static ?string $model = Bookings::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::CalendarDays;
+
+    protected static ?string $navigationLabel = 'Reservasi';
+
+    protected static string | UnitEnum | null $navigationGroup = 'Layanan Tamu';
 
     public static function form(Schema $schema): Schema
     {

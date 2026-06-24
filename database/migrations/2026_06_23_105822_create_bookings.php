@@ -16,9 +16,11 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users');
             $table->foreignId('room_id')->constrained('rooms');
-            $table->date('check_in_date');
-            $table->date('check_out_date')->nullable();
-            $table->decimal('total_price');
+            // $table->date('check_in_date');
+            // $table->date('check_out_date')->nullable();
+            $table->timestamp('check_in_date');
+            $table->timestamp('check_out_date')->nullable();
+            $table->bigInteger('total_price');
             $table->string('status')->default(BookingStatus::PENDING);
             $table->timestamps();
         });
